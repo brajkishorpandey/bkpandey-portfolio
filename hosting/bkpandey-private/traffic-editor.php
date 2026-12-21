@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__.'/traffic-history.php';
+require_once __DIR__.'/traffic-health.php';
 
 $today = bp_traffic_today();
 $filterError = '';
@@ -24,6 +25,24 @@ try {
     return;
 }
 ?>
+<?php
+$collector = bp_traffic_health_read(__DIR__.'/traffic-state');
+$collectorState = bp_traffic_health_state($collector, time());
+$collectorMessages = [
+    'ok' => 'The scheduled collector is running. Reports update when cPanel refreshes its archived logs.',
+    'running' => 'A collection run is in progress. Large archives can take several scheduled runs to catch up.',
+    'failed' => 'The last collection run failed. Check the private collector log and the scheduled job.',
+    'stale' => 'No collector run has started in the last 15 minutes. Check the cPanel cron schedule.',
+    'unknown' => 'Collector status is unavailable. Check that the cPanel cron job runs every five minutes.',
+];
+?>
+<section class="admin-section" aria-labelledby="collector-heading">
+    <h2 id="collector-heading">Collection status</h2>
+    <p class="admin-notice<?= in_array($collectorState, ['failed', 'stale', 'unknown'], true) ? ' admin-error' : '' ?>" role="status"><?= bp_h($collectorMessages[$collectorState]) ?></p>
+    <?php if (isset($collector['last_success_at'])): ?><p class="muted">Last successful run: <?= bp_h($collector['last_success_at']) ?> (UTC).</p><?php endif; ?>
+    <?php if (($collector['archives_pending'] ?? 0) > 0): ?><p class="admin-notice" role="status">Archive import is still catching up. Daily totals are partial until the remaining archives finish.</p><?php endif; ?>
+    <p class="muted">These are archived origin-log reports, not a realtime counter. Cloudflare can serve cached visits without contacting this server. <a href="/admin?analytics=1">Google Analytics</a> and <a href="/admin?cloudflare=1">Cloudflare Analytics</a> provide separate views.</p>
+</section>
 <?php if ($day !== null): ?>
 <section class="admin-section traffic-panel" aria-labelledby="traffic-day-heading">
     <a class="admin-back" href="<?= bp_h(bp_traffic_history_url($filters, $filters['page'])) ?>">← All daily reports</a>

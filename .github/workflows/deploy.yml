@@ -43,6 +43,7 @@ jobs:
           php tests/blog.php
           php tests/contact.php
           php tests/provider-analytics.php
+          php tests/traffic.php
           BP_TEST_MYSQL=1 php tests/migrations.php
       - name: Check live Cloudflare origin restriction
         run: python3 scripts/check_origin_access.py --origin 23.111.137.162

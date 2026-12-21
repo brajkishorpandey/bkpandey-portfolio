@@ -13,9 +13,11 @@ class Element {
  querySelector() { return this.children.find(child => child.type === 'button'); }
 }
 const footer = new Element();
+const events = {};
 globalThis.document = {
  head: new Element(), body: new Element(), createElement: () => new Element(),
  querySelector: () => footer, referrer: 'https://www.linkedin.com/path?private=1',
+ addEventListener: (name, handler) => { events[name] = handler; },
 };
 globalThis.window = {};
 globalThis.location = {pathname: '/admin', origin: 'https://bkpandey.com', search: ''};
@@ -39,4 +41,24 @@ const config = window.dataLayer.find(command => command[0] === 'config')[2];
 assert.equal(config.page_referrer, 'https://www.linkedin.com');
 assert.equal(config.page_location, 'https://bkpandey.com/work/nairagram.html?utm_source=linkedin&utm_medium=referral&utm_campaign=portfolio_profile');
 assert.equal(config.allow_google_signals, false);
+events['bp:lead-sent']();
+const lead = window.dataLayer.find(command => command[0] === 'event' && command[1] === 'generate_lead');
+assert.deepEqual(lead[2], {form_name: 'portfolio_contact'}, 'Lead event contains no form values or contact details');
+for (const [path, source, medium, campaign] of [
+ ['/fintech-development-canada.html', 'google', 'cpc', 'fintech_canada_search'],
+ ['/fintech-development-africa.html', 'linkedin', 'organic_social', 'regional_fintech_africa'],
+ ['/international-fintech-development.html', 'linkedin', 'organic_social', 'regional_fintech_canada'],
+ ['/notes/payment-orchestration.html', 'bing', 'cpc', 'fintech_africa_search'],
+]) {
+ document.head.children = []; document.body.children = []; window.dataLayer = [];
+ location.pathname = path;
+ location.search = `?email=secret%40example.com&utm_source=${source}&utm_medium=${medium}&utm_campaign=${campaign}&gclid=private`;
+ setupAnalytics('G-PORTFOLIO');
+ const next = window.dataLayer.find(command => command[0] === 'config')[2];
+ assert.equal(next.page_location, `https://bkpandey.com${path}?utm_source=${source}&utm_medium=${medium}&utm_campaign=${campaign}`);
+}
+document.head.children = []; document.body.children = [];
+location.pathname = '/fintech-development-canada.html/extra';
+setupAnalytics('G-PORTFOLIO');
+assert.equal(document.body.children.length, 0, 'Route matching is exact');
 console.log('Google Analytics consent and attribution checks passed.');

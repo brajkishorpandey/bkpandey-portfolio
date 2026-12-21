@@ -1,10 +1,11 @@
 const socialSources = new Set(['linkedin', 'facebook', 'instagram', 'threads']);
-const sourceNames = new Set([...socialSources, 'contra', 'clutch', 'goodfirms', 'wellfound', 'github']);
+const sourceNames = new Set([...socialSources, 'google', 'bing', 'contra', 'clutch', 'goodfirms', 'wellfound', 'github']);
+const campaignNames = new Set(['regional_fintech_africa', 'regional_fintech_canada', 'regional_fintech_uk_europe', 'regional_fintech_web3_ai', 'fintech_canada_search', 'fintech_africa_search']);
 
 export function setupAnalytics(id) {
  const path = location.pathname;
  if (!/^G-[A-Z0-9]{4,20}$/.test(id)
-     || !/^\/(?:$|(?:index|resume|archive|privacy)\.html$|blog\/?$|(?:blog|work)\/[a-z0-9-]+\.html$)/.test(path)) return;
+     || !/^\/(?:$|(?:index|resume|archive|privacy|international-fintech-development|fintech-development-canada|fintech-development-africa)\.html$|blog\/?$|(?:blog|work|notes)\/[a-z0-9-]+\.html$)$/.test(path)) return;
  const preferenceKey = 'bp-analytics:' + id;
  let preference = '';
  try { preference = localStorage.getItem(preferenceKey) || ''; } catch {}
@@ -25,11 +26,12 @@ export function setupAnalytics(id) {
   const page = new URL(path, location.origin);
   const campaign = new URLSearchParams(location.search);
   const source = campaign.get('utm_source');
-  const isSocialPost = socialSources.has(source) && campaign.get('utm_medium') === 'social';
+  const medium = campaign.get('utm_medium');
+  const isSocialPost = socialSources.has(source) && ['social', 'organic_social'].includes(medium);
   if (sourceNames.has(source)) {
    page.searchParams.set('utm_source', source);
-   page.searchParams.set('utm_medium', isSocialPost ? 'social' : 'referral');
-   page.searchParams.set('utm_campaign', isSocialPost ? 'portfolio_article' : 'portfolio_profile');
+   page.searchParams.set('utm_medium', ['social', 'organic_social', 'cpc', 'referral'].includes(medium) ? medium : 'referral');
+   page.searchParams.set('utm_campaign', campaignNames.has(campaign.get('utm_campaign')) ? campaign.get('utm_campaign') : (isSocialPost ? 'portfolio_article' : 'portfolio_profile'));
   }
   let referrer = '';
   try { referrer = new URL(document.referrer).origin; } catch {}
@@ -44,6 +46,9 @@ export function setupAnalytics(id) {
   script.async = true;
   script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
   document.head.append(script);
+  document.addEventListener('bp:lead-sent', () => {
+   if (!window[disableKey]) gtag('event', 'generate_lead', {form_name: 'portfolio_contact'});
+  });
  }
 
  function choose(value) {

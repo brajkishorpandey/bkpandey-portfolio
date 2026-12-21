@@ -1,4 +1,5 @@
 import international
+import market_campaigns
 import json, html, pathlib, re, datetime
 import seo
 
@@ -15,7 +16,7 @@ ARROW='<span aria-hidden="true" class="arrow">↗</span>'
 def btn(text,url,primary=False,extra=''):
     return f'<a class="btn {"btn-primary" if primary else ""}" href="{url}" {extra}>{text}{ARROW}</a>'
 def head(title,description,path='/',article=None):
-    return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#141715">'+seo.metadata(title,description,path,article)+'<link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg"><link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/site.css?v=5"><link rel="stylesheet" href="/assets/css/blog.css"><script defer src="/assets/js/site.js?v=4"></script><script defer src="/assets/js/contact.js?v=2"></script><script type="module" src="/assets/js/media.js?v=2"></script><link rel="stylesheet" href="/assets/css/media.css?v=2"></head><body><a href="#main" class="skip">Skip to content</a><div class="progress" aria-hidden="true"></div>'
+    return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#141715">'+seo.metadata(title,description,path,article)+'<link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg"><link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/site.css?v=5"><link rel="stylesheet" href="/assets/css/blog.css"><script defer src="/assets/js/site.js?v=5"></script><script defer src="/assets/js/contact.js?v=3"></script><script type="module" src="/assets/js/media.js?v=2"></script><link rel="stylesheet" href="/assets/css/media.css?v=2"></head><body><a href="#main" class="skip">Skip to content</a><div class="progress" aria-hidden="true"></div>'
 
 def nav():
     return f'''<header class="header"><div class="container nav"><a href="/" class="brand" aria-label="Brajkishor Pandey home"><span class="brand-mark">bp</span><span>Brajkishor Pandey<small>ENGINEERING LEADER & BUILDER</small></span></a><button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M2 5h14M2 12h14" stroke="currentColor" stroke-width="1.5"/></svg></button><nav class="nav-links" id="navigation" aria-label="Main navigation"><a href="/#about">About</a><a href="/#work">Work</a><a href="/#expertise">Expertise</a><a href="/blog/">Blog</a><a href="/#journey">Journey</a><a href="/#contact">Let’s talk ↗</a><a href="{RESUME}" class="btn btn-small" download>Résumé <span aria-hidden="true">↓</span></a></nav></div></header>'''
@@ -114,7 +115,7 @@ def privacy():
 
 def misc():
     (OUT/'assets/images/favicon.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="32" fill="#141715"/><circle cx="32" cy="32" r="28" fill="none" stroke="#dafb8e"/><text x="31" y="41" fill="#dafb8e" font-family="Arial,sans-serif" font-size="26" text-anchor="middle" letter-spacing="-2">bp</text></svg>')
-    urls=['/','/archive.html','/resume.html','/privacy.html',international.PATH]+['/work/'+p['slug']+'.html' for p in PROJECTS]+['/notes/'+n[0]+'.html' for n in notes]
+    urls=['/','/archive.html','/resume.html','/privacy.html',international.PATH]+market_campaigns.PATHS+['/work/'+p['slug']+'.html' for p in PROJECTS]+['/notes/'+n[0]+'.html' for n in notes]
     (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{DOMAIN+u}</loc></url>' for u in urls)+'</urlset>')
     (ROOT/'hosting/bkpandey-private/seo-pages.json').write_text(json.dumps(urls,indent=2)+'\n')
     (OUT/'robots.txt').write_text('User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\nDisallow: /uploads/\nDisallow: /storage/\nSitemap: https://bkpandey.com/sitemap.xml\n')
@@ -122,5 +123,5 @@ def misc():
     (OUT/'404.html').write_text(head('Page not found','Return to Brajkishor Pandey’s professional portfolio.').replace('</head>','<meta name="robots" content="noindex,follow"></head>')+nav()+body+footer())
     (OUT/'.htaccess').write_text('Options -Indexes\nDirectoryIndex index.html\nErrorDocument 404 /404.html\n<IfModule mod_headers.c>\n Header always set X-Content-Type-Options "nosniff"\n Header always set Referrer-Policy "strict-origin-when-cross-origin"\n Header always set X-Frame-Options "SAMEORIGIN"\n</IfModule>\n<IfModule mod_expires.c>\n ExpiresActive On\n ExpiresByType text/css "access plus 1 day"\n ExpiresByType application/javascript "access plus 1 day"\n ExpiresByType image/webp "access plus 1 month"\n ExpiresByType font/ttf "access plus 1 month"\n</IfModule>\n')
 if __name__=='__main__':
-    main();project_pages();archive();article_pages();resume_page();privacy();international.render(OUT,head,nav,footer,btn);misc()
+    main();project_pages();archive();article_pages();resume_page();privacy();international.render(OUT,head,nav,footer,btn);market_campaigns.render(OUT,head,nav,footer,btn);misc()
     print('Built',len(list(OUT.rglob('*.html'))),'HTML pages.')

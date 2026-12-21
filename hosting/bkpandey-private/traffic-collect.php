@@ -7,6 +7,7 @@ if (PHP_SAPI !== 'cli') {
 require __DIR__.'/core.php';
 require __DIR__.'/traffic.php';
 require __DIR__.'/ga4.php';
+require __DIR__.'/traffic-health.php';
 require __DIR__.'/migration-runner.php';
 
 function bp_traffic_collect_archive(PDO $db, string $path, string $key): int {
@@ -157,6 +158,9 @@ function bp_traffic_mail(PDO $db, string $day): void {
 
 umask(0077);
 $state = __DIR__.'/traffic-state';
+$health = [];
+$stage = 'initialization';
+$ownsLock = false;
 try {
     if (!is_dir($state) && !mkdir($state, 0700, true) && !is_dir($state)) {
         throw new RuntimeException('Traffic state directory unavailable.');
@@ -165,6 +169,12 @@ try {
     if (!$lock || !flock($lock, LOCK_EX | LOCK_NB)) {
         exit;
     }
+    $ownsLock = true;
+    $health = bp_traffic_health_read($state);
+    $health['started_at'] = gmdate('Y-m-d\TH:i:s\Z');
+    $health['state'] = 'running';
+    unset($health['completed_at'], $health['records']);
+    bp_traffic_health_write($state, $health);
     $keyFile = $state.'/visitor.key';
     if (!is_file($keyFile) && file_put_contents($keyFile, random_bytes(32)) !== 32) {
         throw new RuntimeException('Traffic key could not be created.');
@@ -173,10 +183,12 @@ try {
     if ($key === false || strlen($key) !== 32) {
         throw new RuntimeException('Traffic key invalid.');
     }
+    $stage = 'database';
     $db = bp_db();
     if (in_array('--migrate', $argv, true)) {
         bp_migrate($db);
     }
+    $stage = 'archives';
     $logDir = dirname(__DIR__).'/logs';
     $paths = array_filter(glob($logDir.'/bkpandey.com*-20*.gz') ?: [], static fn ($path) =>
         preg_match('/^bkpandey\.com(?:-ssl_log)?-[A-Z][a-z]{2}-20\d{2}\.gz$/D', basename($path)) && is_readable($path));
@@ -184,13 +196,21 @@ try {
         throw new RuntimeException('No readable cPanel access archives.');
     }
     $records = 0;
+    $stage = 'import';
     foreach ($paths as $path) {
         $records += bp_traffic_collect_archive($db, $path, $key);
+    }
+    $pendingArchives = 0;
+    $cursorStatus = $db->prepare('SELECT finished FROM bp_traffic_cursors WHERE log_name=?');
+    foreach ($paths as $path) {
+        $cursorStatus->execute([basename($path)]);
+        if ((int) $cursorStatus->fetchColumn() !== 1) $pendingArchives++;
     }
     if ($records) {
         echo 'Imported '.$records." access records.\n";
     }
     $today = bp_traffic_today();
+    $stage = 'email';
     foreach (array_slice($argv, 1) as $argument) {
         if (str_starts_with($argument, '--send-date=')) {
             $day = substr($argument, strlen('--send-date='));
@@ -210,7 +230,20 @@ try {
             bp_traffic_mail($db, $yesterday);
         }
     }
+    $health['state'] = 'ok';
+    $health['stage'] = 'complete';
+    $health['records'] = $records;
+    $health['archives_pending'] = $pendingArchives;
+    $health['completed_at'] = $health['last_success_at'] = gmdate('Y-m-d\TH:i:s\Z');
+    bp_traffic_health_write($state, $health);
 } catch (Throwable $e) {
+    if ($ownsLock) {
+        try {
+            $health['state'] = 'failed'; $health['stage'] = $stage;
+            $health['completed_at'] = gmdate('Y-m-d\TH:i:s\Z');
+            bp_traffic_health_write($state, $health);
+        } catch (Throwable $statusError) { /* Keep the original failure safe. */ }
+    }
     // Avoid logging connection settings, visitor information, or untrusted log text.
     fwrite(STDERR, 'Traffic collection failed. Check the private logs, archive access, and database migration status.'."\n");
     exit(1);

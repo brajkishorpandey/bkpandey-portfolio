@@ -1,0 +1,48 @@
+{
+  "status": "draft_only_not_uploaded_or_running",
+  "objective": "Qualified fintech software development and architecture enquiries",
+  "budget": null,
+  "currency": null,
+  "duration": null,
+  "launch_requires": ["Owner budget and duration", "Connected advertising account", "Review of final targeting and ads", "Verified enquiry tracking and contact delivery"],
+  "channel": "Google Search",
+  "network": "Search only; no Display expansion in the initial test",
+  "location_option": "Presence: people in or regularly in the selected locations",
+  "languages": ["English"],
+  "negative_keyword_seeds": ["jobs", "job", "salary", "course", "tutorial", "internship", "free download", "send money", "exchange rate", "crypto price", "investment returns", "personal loan"],
+  "campaigns": [
+    {
+      "name": "Fintech engineering | Canada",
+      "state": "PAUSED",
+      "locations": ["Canada"],
+      "final_url": "https://bkpandey.com/fintech-development-canada.html?utm_source=google&utm_medium=cpc&utm_campaign=fintech_canada_search",
+      "keyword_seeds": ["fintech software development", "remittance software development", "payment API integration", "fintech architecture consultant", "multicurrency ledger development"],
+      "match_types": ["Exact", "Phrase"],
+      "headlines": ["Fintech Engineering", "For Canadian Fintech Teams", "Payment API Integration", "CAD & Multicurrency Ledgers", "18+ Years In Engineering", "Discuss Your Project", "Remote Global Collaboration"],
+      "descriptions": ["Payment APIs, ledgers and reconciliation for Canadian teams. Explore Braj's experience.", "Review one workflow, agree the scope and build with a hands-on engineering leader."]
+    },
+    {
+      "name": "Fintech engineering | Africa",
+      "state": "PAUSED",
+      "location_groups_for_review": ["Nigeria", "Ghana", "Kenya", "South Africa"],
+      "location_note": "Initial English-language test markets from the owner's priorities. Budget and search demand will determine separate country campaigns; do not activate a continent-wide campaign by default.",
+      "final_url": "https://bkpandey.com/fintech-development-africa.html?utm_source=google&utm_medium=cpc&utm_campaign=fintech_africa_search",
+      "keyword_seeds": ["remittance software development", "payment API integration", "fintech software developer", "payout integration developer", "payment reconciliation software"],
+      "match_types": ["Exact", "Phrase"],
+      "headlines": ["Fintech Software Engineering", "Build African Payment Flows", "Payout API Integration", "Trace Transfers To Delivery", "Ledgers & Reconciliation", "18+ Years In Engineering", "Discuss Your Payment Platform"],
+      "descriptions": ["Connect provider APIs, payout states and reconciliation. Explore Braj's engineering work.", "Start with one corridor and a defined scope. Remote collaboration with your team."]
+    }
+  ],
+  "measurement": {
+    "primary_goal": "Qualified enquiries, verified with the owner",
+    "website_event": "generate_lead after a successful contact response and analytics consent",
+    "google_configuration_pending": "Verify the event in GA4 and configure a suitable key event/conversion in the owner account before conversion-based bidding.",
+    "weekly_review": ["Search terms", "Country", "Landing page", "Clicks and cost", "Successful enquiries", "Qualified enquiries and cost per qualified enquiry"],
+    "limits": "No traffic, cost-per-click, rank or lead forecasts are claimed. Seed keywords need account-side demand and policy review. Average daily budgets are not hard daily spending caps."
+  },
+  "references": [
+    "https://support.google.com/google-ads/answer/1722038?hl=en",
+    "https://support.google.com/google-ads/answer/1704424?hl=en",
+    "https://developers.google.com/analytics/devguides/collection/ga4/reference/events"
+  ]
+}
