@@ -14,6 +14,7 @@ class InternationalService(unittest.TestCase):
         self.assertEqual({x['identifier'] for x in service['areaServed'] if x['@type'] == 'Country'},
                          {'NG', 'GH', 'KE', 'ZA', 'GB', 'CA'})
         self.assertEqual({x['name'] for x in service['areaServed'] if x['@type'] == 'Continent'}, {'Africa', 'Europe'})
+        self.assertIn({'@type': 'Place', 'name': 'Worldwide'}, service['areaServed'])
         self.assertNotIn('address', service)
         self.assertEqual(service['availableChannel']['serviceUrl'], 'https://bkpandey.com/#contact')
 
