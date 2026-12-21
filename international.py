@@ -60,7 +60,9 @@ def teaser():
             '<p>Remote fintech, remittance, Web3 and AI collaboration for teams worldwide. '
             'Explore selected market contexts in Africa, including Nigeria, Ghana, Kenya and '
             'South Africa, plus the UK, Europe and Canada.</p></div>'
-            '<a class="btn" href="' + PATH + '">Explore global services ↗</a></div></section>')
+            '<div class="market-actions"><a class="btn" href="' + PATH + '">Explore global services ↗</a>'
+            '<a class="btn" href="/fintech-development-canada.html">For Canadian teams ↗</a>'
+            '<a class="btn" href="/fintech-development-africa.html">For African corridors ↗</a></div></div></section>')
 
 
 def render(out, head, nav, footer, btn):
@@ -89,5 +91,6 @@ def render(out, head, nav, footer, btn):
 <ol class="market-process"><li><strong>Map the corridor.</strong><span>Share your operating country, sending and receiving currencies, collection and payout partners, and current bottleneck.</span></li><li><strong>Review the evidence.</strong><span>Walk through architecture, transaction states, incidents, provider contracts and reconciliation examples that your team can share.</span></li><li><strong>Agree the delivery.</strong><span>Define the scope, deliverables, dependencies, acceptance checks and collaboration schedule before implementation.</span></li></ol>
 <div class="market-faq"><h2>Before we talk.</h2><details><summary>Do you work with clients worldwide?</summary><p>Yes. I collaborate remotely with teams around the world. We agree the scope, communication schedule and delivery requirements around your business and project.</p></details><details><summary>Can you work with our existing engineering team?</summary><p>Yes. The engagement can focus on an architecture review, a specific integration, platform modernization, hands-on implementation or technical leadership alongside your team.</p></details><details><summary>Can we start with one payment corridor?</summary><p>Yes. Start with a defined collection and payout flow, prove its transaction controls and reconciliation, then use the evidence to plan expansion.</p></details><details><summary>What should I include in an enquiry?</summary><p>Your country, company or project, target corridor, current technology, relevant payment partners and the engineering problem you want to solve. Keep passwords, customer records and other confidential data out of the contact form.</p></details></div>
 <div class="market-cta"><p class="eyebrow">Let’s make the next move clear</p><h2>Building or scaling a<br>fintech product?</h2><p>Wherever your team operates, tell me what you are building and what needs to work better.</p>''' + btn('Start a conversation', '/#contact', True) + '''<a class="text-link" href="https://www.linkedin.com/in/brajkishorpandey/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn ↗</a></div></section></main>'''
+    body = body.replace('<nav class="market-links"', '<div class="market-actions"><a class="btn" href="/fintech-development-canada.html">Engineering for Canada ↗</a><a class="btn" href="/fintech-development-africa.html">Engineering for Africa ↗</a></div><nav class="market-links"', 1)
     markup = head(TITLE, DESCRIPTION, PATH).replace('</head>', '<link rel="stylesheet" href="/assets/css/international.css">' + schema() + '</head>')
     (out / PATH.lstrip('/')).write_text(markup + nav() + body + footer())

@@ -33,7 +33,7 @@ form.addEventListener('submit',async event=>{
  try{
   const response=await fetch('/api/contact',{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json','X-BP-Contact':'1','Accept':'application/json'},body:JSON.stringify(body)});
   const result=await response.json().catch(()=>({}));if(!response.ok)throw new Error(result.message||'Your message could not be sent. Please use the email link.');
-  submitted=true;form.reset();if(widget!==null&&window.turnstile)window.turnstile.remove(widget);slot.replaceChildren();send.textContent='Message submitted ✓';message(result.message);
+  submitted=true;form.reset();if(widget!==null&&window.turnstile)window.turnstile.remove(widget);slot.replaceChildren();send.textContent='Message submitted ✓';message(result.message);document.dispatchEvent(new Event('bp:lead-sent'));
  }catch(error){message(error.message||'Your message could not be sent. Please use the email link.');retry.hidden=false;}
  finally{token='';challenge=null;send.disabled=true;}
 });

@@ -29,6 +29,32 @@ verify(bp_traffic_source('https://linkedin.com.example.com', '/') === 'other', '
 verify(bp_traffic_date('2026-02-30', new DateTimeImmutable('2026-11-05')) === '2026-11-05', 'Invalid dates fall back');
 echo "Traffic classification checks passed.\n";
 
+foreach (['/work/nairagram.html', '/notes/payment-orchestration.html', '/international-fintech-development.html', '/fintech-development-canada.html', '/fintech-development-africa.html'] as $path) {
+    verify($parse('21/Dec/2026:12:00:00 +0000', 'GET '.$path.'?utm_source=google HTTP/2', 200, '-', 'Mozilla')['view'], 'Public portfolio and campaign page counted: '.$path);
+}
+foreach (['/admin', '/api/contact', '/assets/js/site.js', '/uploads/file.html', '/work/test.html/more'] as $path) {
+    verify(!$parse('21/Dec/2026:12:00:00 +0000', 'GET '.$path.' HTTP/2', 200, '-', 'Mozilla')['view'], 'Private and asset route excluded: '.$path);
+}
+
+require __DIR__.'/../hosting/bkpandey-private/traffic-health.php';
+$healthDir = sys_get_temp_dir().'/bp-traffic-health-'.bin2hex(random_bytes(6));
+mkdir($healthDir, 0700);
+try {
+    verify(bp_traffic_health_read($healthDir) === [], 'Missing heartbeat is unknown');
+    $now = strtotime('2026-12-21T12:00:00Z');
+    $health = ['started_at'=>'2026-12-21T11:59:00Z', 'state'=>'ok', 'stage'=>'complete', 'records'=>42, 'private'=>'must not render'];
+    bp_traffic_health_write($healthDir, $health);
+    $read = bp_traffic_health_read($healthDir);
+    verify(!isset($read['private']) && $read['records'] === 42, 'Status fields are explicitly allowlisted');
+    verify((fileperms($healthDir.'/health.json') & 0777) === 0600, 'Status remains private');
+    verify(bp_traffic_health_state($read, $now) === 'ok', 'Recent successful run');
+    verify(bp_traffic_health_state($read, $now+901) === 'stale', 'Stopped schedule is visible');
+    verify(bp_traffic_health_state(['started_at'=>'2026-12-22T12:00:00Z', 'state'=>'ok'], $now) === 'unknown', 'Future timestamp is not healthy');
+    file_put_contents($healthDir.'/health.json', '{broken');
+    verify(bp_traffic_health_read($healthDir) === [], 'Corrupt status does not break admin');
+} finally { unlink($healthDir.'/health.json'); rmdir($healthDir); }
+echo "Traffic route and collector health checks passed.\n";
+
 require __DIR__.'/../hosting/bkpandey-private/traffic-history.php';
 $today = new DateTimeImmutable('2026-11-05');
 $db = new PDO('sqlite::memory:', options: [PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC]);

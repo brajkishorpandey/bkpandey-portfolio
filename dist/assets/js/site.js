@@ -22,7 +22,7 @@ const applyLines=(el,text)=>{if(!el||!text)return;el.replaceChildren(...text.spl
 const settingsReady=fetch('/api/site-settings',{credentials:'omit',cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()).then(values=>{
  settings={...settings,...values};
  if(/^G-[A-Z0-9]{4,20}$/.test(settings.ga4_measurement_id || '')){
-  import('/assets/js/analytics.js?v=1').then(({setupAnalytics})=>setupAnalytics(settings.ga4_measurement_id)).catch(()=>{});
+  import('/assets/js/analytics.js?v=2').then(({setupAnalytics})=>setupAnalytics(settings.ga4_measurement_id)).catch(()=>{});
  }
  const email=settings.contact_email;
  document.querySelectorAll('a[href^="mailto:"]').forEach(a=>{a.href='mailto:'+encodeURIComponent(email);if(a.textContent.includes('brajkishorpandey@gmail.com'))a.textContent=email+(a.classList.contains('contact-email')?' ↗':'');});

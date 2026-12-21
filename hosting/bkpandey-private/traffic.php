@@ -73,7 +73,7 @@ function bp_traffic_record(string $line, string $key): ?array {
     $target = $request[1] ?? '';
     $path = parse_url($target, PHP_URL_PATH);
     $publicPage = in_array($request[0], ['GET', 'HEAD'], true) && is_string($path)
-        && preg_match('~^/(?:$|index\.html$|(?:resume|archive|privacy)\.html$|blog/?$|blog/[a-z0-9-]+\.html$)~D', $path);
+        && preg_match('~^/(?:$|index\.html$|(?:resume|archive|privacy|international-fintech-development|fintech-development-canada|fintech-development-africa)\.html$|blog/?$|(?:blog|work|notes)/[a-z0-9-]+\.html$)~D', $path);
     $agent = $parts[6];
     $bot = $agent === '-' || $agent === '' || preg_match(
         '/bot|crawler|spider|slurp|headless|facebookexternalhit|facebookcatalog|linkedinbot|whatsapp|curl\/|wget\/|python-requests|go-http-client|uptime|monitor|semrush|ahrefs|bytespider|scrapy|scanner/i',
