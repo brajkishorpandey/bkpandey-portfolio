@@ -229,7 +229,7 @@ function bp_site_values(PDO $db): array {
     $values=[];foreach($db->query('SELECT setting_key,setting_value FROM bp_site_settings')->fetchAll() as $r)$values[$r['setting_key']]=$r['setting_value'];return $values;
 }
 function bp_set_site_value(PDO $db,string $key,string $value): void {
-    if(!in_array($key,array_merge(['profile_asset','resume_asset','ga4_measurement_id','ga4_property_id'],array_keys(bp_site_fields())),true))throw new InvalidArgumentException('Unknown website setting.');
+    if(!in_array($key,array_merge(['profile_asset','resume_asset','ga4_measurement_id','ga4_property_id','ga4_stream_id'],array_keys(bp_site_fields())),true))throw new InvalidArgumentException('Unknown website setting.');
     $q=$db->prepare('SELECT setting_key FROM bp_site_settings WHERE setting_key=?');$q->execute([$key]);
     if($q->fetch()){$q=$db->prepare('UPDATE bp_site_settings SET setting_value=?,updated_at=? WHERE setting_key=?');$q->execute([$value,bp_now(),$key]);}
     else{$q=$db->prepare('INSERT INTO bp_site_settings(setting_key,setting_value,updated_at) VALUES (?,?,?)');$q->execute([$key,$value,bp_now()]);}

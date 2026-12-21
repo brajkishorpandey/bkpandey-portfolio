@@ -8,13 +8,14 @@ const BP_ADMIN_SECTIONS = [
     'contact' => ['Contact email', '/admin?contact=1'],
     'social' => ['Social publishing', '/admin?social=1'],
     'analytics' => ['Google Analytics', '/admin?analytics=1'],
+    'cloudflare' => ['Cloudflare Analytics', '/admin?cloudflare=1'],
     'traffic' => ['Traffic reports', '/admin?traffic=1'],
     'account' => ['Account & password', '/admin?account=1'],
     'database' => ['Database', '/admin?database=1'],
 ];
 
 function bp_admin_section(array $query): string {
-    foreach (['account', 'database', 'site', 'contact', 'traffic', 'analytics', 'social', 'new'] as $section) {
+    foreach (['account', 'database', 'site', 'contact', 'traffic', 'analytics', 'cloudflare', 'social', 'new'] as $section) {
         if (isset($query[$section])) {
             return $section;
         }
@@ -25,7 +26,7 @@ function bp_admin_section(array $query): string {
 function bp_admin_return_path(array $query): string {
     $section = bp_admin_section($query);
     $route = BP_ADMIN_SECTIONS[$section][1];
-    if (in_array($section, ['traffic', 'analytics'], true)) {
+    if (in_array($section, ['traffic', 'analytics', 'cloudflare'], true)) {
         $state = [];
         foreach (['day', 'from', 'to', 'email', 'size', 'page'] as $key) {
             if (is_string($query[$key] ?? null) && strlen($query[$key]) <= 16) {
@@ -46,7 +47,7 @@ function bp_admin_navigation(array $query): string {
         .'<nav class="admin-nav" id="admin-navigation" aria-label="Admin navigation">';
     foreach ([
         'Publishing' => ['articles', 'new', 'social'],
-        'Website' => ['site', 'contact', 'traffic', 'analytics'],
+        'Website' => ['site', 'contact', 'traffic', 'analytics', 'cloudflare'],
         'Settings' => ['account', 'database'],
     ] as $group => $keys) {
         $html .= '<div class="admin-nav-group"><p>'.bp_h($group).'</p><ul>';

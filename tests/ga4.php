@@ -35,4 +35,10 @@ verify($claims['scope'] === 'https://www.googleapis.com/auth/analytics.readonly'
 verify($claims['aud'] === 'https://oauth2.googleapis.com/token', 'Fixed token endpoint');
 verify($claims['exp'] - $claims['iat'] === 300, 'Short assertion expiration');
 verify(openssl_verify($header.'.'.$payload, $decode($signature), openssl_pkey_get_details($key)['key'], OPENSSL_ALGO_SHA256) === 1, 'JWT signature');
+require __DIR__.'/../hosting/bkpandey-private/analytics-live.php';
+$clean=bp_analytics_google_credentials([
+    'type'=>'service_account','client_email'=>'portfolio-reports@project-test.iam.gserviceaccount.com',
+    'private_key'=>$private,'token_uri'=>'https://untrusted.example/token','extra'=>'untrusted extra data',
+]);
+verify(array_keys($clean)===['type','client_email','private_key'],'Only required credential fields are stored; uploaded endpoints are ignored');
 echo "Google Analytics credential checks passed.\n";
