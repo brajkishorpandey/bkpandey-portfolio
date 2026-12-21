@@ -71,17 +71,77 @@
       "lesson": "A dashboard total should be the end of an explainable accounting trail, not the start of a guessing exercise."
     },
     {
-      "slug": "stellar-remittance", "name": "Stellar Remittance Prototype", "category": "Fintech", "kicker": "Web3 · Testnet integration work", "headline": "Connecting familiar remittance flows with on-chain settlement.", "summary": "Stellar/Soroban testnet work across funding verification and crypto-to-fiat, fiat-to-crypto, and crypto-to-crypto API flows.", "role": "Engineering / Payment Integration", "period": "Recent prototype & testnet work", "color": "purple", "visual": "chain", "stack": ["Stellar", "Soroban", "Horizon", "APIs", "PostgreSQL", "Provider Integrations"],
-      "context": "A blockchain rail still has to fit into a complete payment product: customer flows, funding confirmation, provider APIs, payout handling, and operational evidence. This engagement explores those connections in a prototype and testnet setting.",
-      "contributions": ["Connect Stellar funding and payout workflows to application APIs.", "Implement funding verification using Horizon evidence and testnet payment checks.", "Work on endpoint flows for crypto-to-fiat, fiat-to-crypto, and crypto-to-crypto journeys.", "Organize provider integration modules and backend orchestration for payment workflows.", "Contribute to integration planning around customer registration, KYC, funding, and settlement."],
-      "outcomes": ["Successful testnet payment and funding-verification checks.", "Backend integration work connecting on-chain events with application payment flows."],
+      "slug": "stellar-remittance",
+      "name": "Stellar Remittance & Web3",
+      "category": "Fintech",
+      "kicker": "Web3 · Testnet integration work",
+      "headline": "Connecting familiar remittance flows with on-chain settlement.",
+      "summary": "Web3 payment architecture spanning Stellar/Soroban, stablecoin funding, provider integrations, and settlement workflows.",
+      "role": "Engineering / Payment Integration",
+      "period": "Recent prototype & testnet work",
+      "color": "purple",
+      "visual": "chain",
+      "stack": [
+        "Web3",
+        "Stellar",
+        "Circle / USDC",
+        "Soroban",
+        "Horizon",
+        "Ripple / XRP Ledger",
+        "Polygon",
+        "Base network",
+        "PostgreSQL",
+        "Provider APIs"
+      ],
+      "context": "A blockchain rail still has to fit into a complete payment product: customer flows, funding confirmation, provider APIs, payout handling, and operational evidence. This engagement explores those connections in a prototype and testnet setting. My broader Web3 capabilities cover Circle / USDC, Ripple / XRP Ledger, Polygon, and Base network, with a focus on connecting blockchain activity to customer funding, payout, compliance, and reconciliation workflows.",
+      "contributions": [
+        "Connect Stellar funding and payout workflows to application APIs.",
+        "Implement funding verification using Horizon evidence and testnet payment checks.",
+        "Work on endpoint flows for crypto-to-fiat, fiat-to-crypto, and crypto-to-crypto journeys.",
+        "Organize provider integration modules and backend orchestration for payment workflows.",
+        "Contribute to integration planning around customer registration, KYC, funding, and settlement."
+      ],
+      "outcomes": [
+        "Successful testnet payment and funding-verification checks.",
+        "Backend integration work connecting on-chain events with application payment flows."
+      ],
       "lesson": "On-chain confirmation is one part of settlement. A usable product must also explain provider state, customer state, and the off-chain outcome."
     },
     {
-      "slug": "payment-control-layer", "name": "Payment Operations Control Layer", "category": "Fintech", "kicker": "Selected prototype work · Platform architecture", "headline": "Making complex payment operations easier to see and control.", "summary": "Prototype engineering around payment orchestration, payout networks, workflow boundaries, reconciliation, and operational visibility.", "role": "Engineering Leadership / Architecture / Prototype Delivery", "period": "Recent prototype & advisory work", "color": "blue", "visual": "control", "stack": ["Payment APIs", "Workflow Orchestration", "Python", "TypeScript", "Reconciliation", "Automated Checks"],
-      "context": "Payment businesses often operate across multiple providers, application boundaries, and operational teams. This work focuses on a control layer that helps connect those pieces through defined workflows, integration boundaries, and evidence-driven testing. The portfolio describes prototype and architecture contributions.",
-      "contributions": ["Contribute to architecture and delivery of an operational control-layer prototype for payment workflows.", "Work on payout-network integration boundaries, API behavior, and web/worker coordination.", "Support workflow remediation, security boundaries, and automated acceptance checks.", "Connect transaction status and reconciliation concepts with operational visibility.", "Translate product and stakeholder needs into engineering scope and implementation priorities."],
-      "outcomes": ["Prototype workflows and integration boundaries supported by automated verification.", "A practical foundation for conversations across product, operations, and engineering."],
+      "slug": "payment-control-layer",
+      "name": "Payment Operations & Agentic AI",
+      "category": "Fintech",
+      "kicker": "Selected prototype work · Platform architecture",
+      "headline": "Making complex payment operations easier to see and control.",
+      "summary": "Payment orchestration and LLM-assisted workflows with explicit user approval, controlled API tools, reconciliation, and operational visibility.",
+      "role": "Engineering Leadership / Architecture / Prototype Delivery",
+      "period": "Recent prototype & advisory work",
+      "color": "blue",
+      "visual": "control",
+      "stack": [
+        "Agentic AI",
+        "LLMs",
+        "Payment APIs",
+        "AI Agents",
+        "Workflow Orchestration",
+        "Python",
+        "TypeScript",
+        "Reconciliation"
+      ],
+      "context": "Payment businesses often operate across multiple providers, application boundaries, and operational teams. This work focuses on a control layer that helps connect those pieces through defined workflows, integration boundaries, and evidence-driven testing. The portfolio describes prototype and architecture contributions. The AI and LLM architecture connects conversational interfaces and agent tools to explicit user intent, controlled payment actions, and auditable operational workflows.",
+      "contributions": [
+        "Contribute to architecture and delivery of an operational control-layer prototype for payment workflows.",
+        "Work on payout-network integration boundaries, API behavior, and web/worker coordination.",
+        "Support workflow remediation, security boundaries, and automated acceptance checks.",
+        "Connect transaction status and reconciliation concepts with operational visibility.",
+        "Translate product and stakeholder needs into engineering scope and implementation priorities.",
+        "Design LLM and agentic workflow boundaries around tool access, user approval, and payment state.",
+        "Connect AI-assisted interactions to payment APIs, idempotency, status checks, and reconciliation evidence."
+      ],
+      "outcomes": [
+        "Prototype workflows and integration boundaries supported by automated verification.",
+        "A practical foundation for conversations across product, operations, and engineering."
+      ],
       "lesson": "A control layer earns its place by making the underlying systems easier to operate and explain."
     }
   ]

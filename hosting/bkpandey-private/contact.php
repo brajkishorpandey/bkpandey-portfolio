@@ -70,7 +70,7 @@ function bp_contact_validate(array $input): array {
     if(!preg_match('//u',implode('',$data)))throw new InvalidArgumentException('Use valid text in your message.');
     if(strlen($data['name'])<2 || strlen($data['name'])>100 || preg_match('/[\x00-\x1F\x7F]/',$data['name']))throw new InvalidArgumentException('Enter your name (2–100 characters).');
     if(strlen($data['email'])>254 || preg_match('/[\x00-\x20\x7F]/',$data['email']) || !filter_var($data['email'],FILTER_VALIDATE_EMAIL))throw new InvalidArgumentException('Enter a valid reply email address.');
-    $services=['Fintech & payment architecture','Engineering leadership','Full-stack product development','Cloud, security & modernization','AI, forecasting & data','Remote engineering talent','Other collaboration'];
+    $services=['Fintech & payment architecture','Engineering leadership','Full-stack product development','Cloud, security & modernization','AI, forecasting & data','AI, LLM & agentic workflows','Web3 & blockchain payments','Remote engineering talent','Other collaboration'];
     if(!in_array($data['service'],$services,true))throw new InvalidArgumentException('Choose an area of interest.');
     if(strlen($data['message'])<20 || strlen($data['message'])>5000 || preg_match('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/',$data['message']))throw new InvalidArgumentException('Write a message of 20–5,000 characters.');
     if(strlen($input['turnstile']??'')<1 || strlen($input['turnstile']??'')>2048)throw new InvalidArgumentException('Complete the verification before sending.');

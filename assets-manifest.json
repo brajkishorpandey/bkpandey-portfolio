@@ -317,6 +317,42 @@
       "url": "https://bkpandey.com/assets/images/blog/linkedin-7480200178747199488.webp",
       "size": 45988,
       "sha256": "d615c2a99ef9510367fec3d12bb449cdd346ff5cc7de73136a2dee339b4f17bc"
+    },
+    {
+      "path": "dist/assets/documents/blog/LinkedIn_Remittance_Costs_15_Dec_2026.pdf",
+      "url": "https://bkpandey.com/assets/documents/blog/LinkedIn_Remittance_Costs_15_Dec_2026.pdf",
+      "sha256": "34e832c1853cc8760d8924434bdc55875d9f43b988ee41e4d5520ed216fb98ed",
+      "size": 71132
+    },
+    {
+      "path": "dist/assets/images/blog/LinkedIn_Remittance_Costs_15_Dec_2026.webp",
+      "url": "https://bkpandey.com/assets/images/blog/LinkedIn_Remittance_Costs_15_Dec_2026.webp",
+      "sha256": "9152ee892b5efd225d7d566d4fb7b988f34caf3cd0b11c8e93d96aae67f5f5d4",
+      "size": 23138
+    },
+    {
+      "path": "dist/assets/documents/blog/Brajkishor_Pandey_Payment_Recovery_LinkedIn_Carousel.pdf",
+      "url": "https://bkpandey.com/assets/documents/blog/Brajkishor_Pandey_Payment_Recovery_LinkedIn_Carousel.pdf",
+      "sha256": "d2c42540d79335b7d528173a500642511665c162854758451053586fa103bb69",
+      "size": 66652
+    },
+    {
+      "path": "dist/assets/images/blog/Brajkishor_Pandey_Payment_Recovery_LinkedIn_Carousel.webp",
+      "url": "https://bkpandey.com/assets/images/blog/Brajkishor_Pandey_Payment_Recovery_LinkedIn_Carousel.webp",
+      "sha256": "822946f3bf7725a4c3630c311fad9856e150965f2789cb813e5f6e21ae81ac47",
+      "size": 22442
+    },
+    {
+      "path": "dist/assets/documents/blog/Blockchain_Money_Movement_Carousel.pdf",
+      "url": "https://bkpandey.com/assets/documents/blog/Blockchain_Money_Movement_Carousel.pdf",
+      "sha256": "f5f7f89ed3ca4d3cee5f16b6fa4d24dc534330d83a91128c3733a7ac7aefc945",
+      "size": 107619
+    },
+    {
+      "path": "dist/assets/images/blog/Blockchain_Money_Movement_Carousel.webp",
+      "url": "https://bkpandey.com/assets/images/blog/Blockchain_Money_Movement_Carousel.webp",
+      "sha256": "bfd320021a022b93e567a5a1f44ed1c03d06cd438896000b41684e2f4cc93d6f",
+      "size": 32358
     }
   ]
 }
