@@ -6,6 +6,17 @@ if(!is_file($private.'/core.php')){http_response_code(503);exit('Publishing serv
 require $private.'/core.php';require $private.'/migration-runner.php';require $private.'/admin-navigation.php';require $private.'/contact.php';bp_security_headers(true);
 if(empty($_SERVER['HTTPS']) || $_SERVER['HTTPS']==='off'){http_response_code(426);exit('Use HTTPS to access the publishing area.');}
 bp_session();$error='';$notice='';
+// Reports are available only to the signed-in owner; provider credentials stay private.
+if(isset($_GET['data'])){
+    header('Content-Type: application/json; charset=UTF-8');header('Cache-Control: no-store');
+    if($_SERVER['REQUEST_METHOD']!=='GET'){http_response_code(405);header('Allow: GET');echo json_encode(['state'=>'error','message'=>'Use GET for reports.']);exit;}
+    if(!bp_admin()){http_response_code(401);echo json_encode(['state'=>'error','message'=>'Your session expired. Sign in to view reports.']);exit;}
+    session_write_close();require_once $private.'/analytics-live.php';
+    try{$payload=bp_analytics_payload(bp_db(),$_GET);}
+    catch(InvalidArgumentException $e){http_response_code(400);$payload=['state'=>'error','message'=>$e->getMessage()];}
+    catch(Throwable $e){error_log('Portfolio provider analytics request failed.');http_response_code(502);$payload=['state'=>'error','message'=>'The provider report could not load. Check the read-only credential, property or zone access, enabled API, and reporting period.'];}
+    echo json_encode($payload,JSON_THROW_ON_ERROR|JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT);exit;
+}
 if(!bp_configured()){
     http_response_code(503);bp_page_start('Publishing setup','Owner publishing area.');echo '<main id="main" class="container"><div class="admin-login"><h1>Publishing setup.</h1><p class="muted">The public blog is available. <a href="/admin/setup">Connect your database and create the owner account</a> to activate publishing.</p></div></main>';bp_page_end();exit;
 }
@@ -70,17 +81,25 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
             header('Location: /admin?site=1',true,303);exit;
         }
         if($action==='ga4_config'){
-            require_once $private.'/ga4.php';
+            require_once $private.'/analytics-live.php';
             $measurement=strtoupper(trim((string)($_POST['ga4_measurement_id']??'')));
             $property=trim((string)($_POST['ga4_property_id']??''));
+            $stored=bp_site_values($db);$stream=isset($_POST['ga4_stream_id'])?trim((string)$_POST['ga4_stream_id']):($stored['ga4_stream_id']??'');
             if(($measurement!=='' && bp_ga4_measurement_id($measurement)==='') ||
-                ($property!=='' && bp_ga4_property_id($property)==='')){
+                ($property!=='' && bp_ga4_property_id($property)==='') || ($stream!=='' && bp_ga4_stream_id($stream)==='')){
                 throw new InvalidArgumentException('Enter a valid Google Analytics measurement ID and numeric property ID.');
             }
+            if(isset($_FILES['ga4_credentials']))bp_analytics_google_upload($_FILES['ga4_credentials']);
             bp_set_site_value($db,'ga4_property_id',$property);
             bp_set_site_value($db,'ga4_measurement_id',$measurement);
+            bp_set_site_value($db,'ga4_stream_id',$stream);
             $_SESSION['notice']='Google Analytics settings saved.';
             header('Location: '.(isset($_GET['analytics']) ? '/admin?analytics=1' : '/admin?traffic=1'),true,303);exit;
+        }
+        if($action==='cloudflare_config'){
+            require_once $private.'/analytics-live.php';bp_cloudflare_save($_POST);bp_cache_invalidate();
+            $_SESSION['notice']='Cloudflare reporting connection saved. Refresh the report to check access.';
+            header('Location: /admin?cloudflare=1',true,303);exit;
         }
         if($action==='contact_config'){bp_contact_save_config($_POST);$_SESSION['notice']='Contact email settings saved.';header('Location: /admin?contact=1',true,303);exit;}
         if($action==='contact_test'){
@@ -123,6 +142,7 @@ elseif(isset($_GET['site'])){require $private.'/site-editor.php';}
 elseif(isset($_GET['contact'])){require $private.'/contact-editor.php';}
 elseif(isset($_GET['traffic'])){require $private.'/traffic-editor.php';}
 elseif(isset($_GET['analytics'])){require $private.'/ga4-page.php';}
+elseif(isset($_GET['cloudflare'])){require $private.'/cloudflare-page.php';}
 elseif(isset($_GET['social'])){require $private.'/social-editor.php';}
 elseif(isset($_GET['new']) || $post){
     $p=$post?:['id'=>'','version'=>'','title'=>'','slug'=>'','excerpt'=>'','body'=>'','category_id'=>'','status'=>'draft','source_url'=>'','pdf_display'=>'carousel','slider_interval'=>6];

@@ -42,6 +42,7 @@ jobs:
           find hosting -type f -name '*.php' -print0 | xargs -0 -n1 php -l
           php tests/blog.php
           php tests/contact.php
+          php tests/provider-analytics.php
           BP_TEST_MYSQL=1 php tests/migrations.php
       - name: Check live Cloudflare origin restriction
         run: python3 scripts/check_origin_access.py --origin 23.111.137.162
@@ -63,6 +64,7 @@ jobs:
           node --check dist/assets/js/contact.js
           node --check dist/assets/js/blog.js
           node --check dist/assets/js/media.js
+          node --check dist/assets/js/analytics-live.js
           python3 scripts/verify_release.py
   deploy:
     needs: validate

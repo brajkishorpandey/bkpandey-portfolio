@@ -27,6 +27,8 @@ jobs:
           php tests/blog.php
           php tests/traffic.php
           php tests/ga4.php
+          php tests/provider-analytics.php
           php tests/social.php
           node tests/analytics.mjs
+          node tests/analytics-live.mjs
           python3 -m unittest discover -s tests -p 'test_seo.py' -v
