@@ -15,7 +15,10 @@ def metadata(title, description, path='/', article=None):
               'jobTitle': 'Head of Engineering & Fintech Systems Architect',
               'sameAs': ['https://www.linkedin.com/in/brajkishorpandey/'],
               'knowsAbout': ['Cross-border payments', 'Fintech architecture', 'Payment APIs',
-                             'Double-entry ledgers', 'Software engineering', 'Engineering leadership']}
+                             'Double-entry ledgers', 'Software engineering', 'Engineering leadership',
+                             'Web3', 'Blockchain', 'Stellar', 'Soroban', 'Circle', 'USDC',
+                             'Ripple', 'XRP Ledger', 'Polygon', 'Base network',
+                             'Artificial intelligence', 'Large language models', 'Agentic AI']}
     page = {'@type': 'ProfilePage' if path == '/resume.html' else 'WebPage',
             '@id': url + '#page', 'url': url, 'name': full_title, 'description': description,
             'inLanguage': 'en', 'isPartOf': {'@id': DOMAIN + '/#website'}}

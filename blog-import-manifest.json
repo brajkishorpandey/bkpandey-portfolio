@@ -1,7 +1,28 @@
 {
-  "imported_at": "2026-11-04",
-  "coverage": "Existing source material and partial signed-in LinkedIn activity; full archive requested, completion pending.",
+  "imported_at": "2026-12-21",
+  "coverage": "Recent signed-in LinkedIn activity reviewed through 15 December 2026. Three new original technical posts imported with their PDFs; repeated group shares excluded. Older source material remains a partial archive.",
   "posts": [
+    {
+      "slug": "lower-remittance-costs-viable-margin",
+      "title": "Lower transfer costs. Keep a viable margin.",
+      "source_url": "https://www.linkedin.com/feed/update/urn:li:activity:7538563357088436225/",
+      "attachment": "LinkedIn_Remittance_Costs_15_Dec_2026.pdf",
+      "origin": "LinkedIn post"
+    },
+    {
+      "slug": "payment-recovery-financial-truth",
+      "title": "Restoring your database does not rewind the money.",
+      "source_url": "https://www.linkedin.com/feed/update/urn:li:activity:7533121290610671616/",
+      "attachment": "Brajkishor_Pandey_Payment_Recovery_LinkedIn_Carousel.pdf",
+      "origin": "LinkedIn post"
+    },
+    {
+      "slug": "stellar-usdc-settlement-local-payout",
+      "title": "The USDC has arrived. The family is still waiting.",
+      "source_url": "https://www.linkedin.com/feed/update/urn:li:activity:7528432002619015168/",
+      "attachment": "Blockchain_Money_Movement_Carousel.pdf",
+      "origin": "LinkedIn post"
+    },
     {
       "slug": "verify-php-web-runtime-security",
       "title": "PHP security: verify the web runtime, not only the CLI",

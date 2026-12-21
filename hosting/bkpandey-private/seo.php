@@ -18,7 +18,7 @@ function bp_seo_tags(string $title,string $description,string $path='/',array $o
     $domain='https://bkpandey.com';$url=$domain.$path;$personId=$domain.'/resume.html#person';
     $v=$values??bp_public_site_values();
     $full=str_contains($title,'Brajkishor Pandey')?$title:$title.' | Brajkishor Pandey';
-    $person=['@type'=>'Person','@id'=>$personId,'name'=>'Brajkishor Pandey','alternateName'=>'Braj','url'=>$domain.'/resume.html','image'=>$domain.'/media/profile','jobTitle'=>'Head of Engineering & Fintech Systems Architect','sameAs'=>[$v['contact_linkedin']],'knowsAbout'=>['Cross-border payments','Fintech architecture','Payment APIs','Double-entry ledgers','Software engineering','Engineering leadership']];
+    $person=['@type'=>'Person','@id'=>$personId,'name'=>'Brajkishor Pandey','alternateName'=>'Braj','url'=>$domain.'/resume.html','image'=>$domain.'/media/profile','jobTitle'=>'Head of Engineering & Fintech Systems Architect','sameAs'=>[$v['contact_linkedin']],'knowsAbout'=>['Cross-border payments','Fintech architecture','Payment APIs','Double-entry ledgers','Software engineering','Engineering leadership','Web3','Blockchain','Stellar','Soroban','Circle','USDC','Ripple','XRP Ledger','Polygon','Base network','Artificial intelligence','Large language models','Agentic AI']];
     if($path==='/resume.html')$person['description']=$v['resume_summary'];
     $page=['@type'=>$path==='/resume.html'?'ProfilePage':'WebPage','@id'=>$url.'#page','url'=>$url,'name'=>$full,'description'=>$description,'inLanguage'=>'en','isPartOf'=>['@id'=>$domain.'/#website']];
     if(in_array($path,['/','/resume.html'],true))$page['mainEntity']=['@id'=>$personId];
