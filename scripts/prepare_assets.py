@@ -10,8 +10,11 @@ def restore(entry):
     if target.is_file() and hashlib.sha256(target.read_bytes()).hexdigest()==entry['sha256']:return
     target.parent.mkdir(parents=True,exist_ok=True)
     temp=None
+    request = urllib.request.Request(entry['url'], headers={
+        'User-Agent': 'bkpandey-portfolio-ci/1.0 (+https://github.com/brajkishorpandey/bkpandey-portfolio)',
+    })
     try:
-        with urllib.request.urlopen(entry['url'],timeout=90) as response,tempfile.NamedTemporaryFile(dir=target.parent,delete=False) as out:
+        with urllib.request.urlopen(request,timeout=90) as response,tempfile.NamedTemporaryFile(dir=target.parent,delete=False) as out:
             temp=Path(out.name);size=0;digest=hashlib.sha256()
             while chunk:=response.read(65536):
                 size+=len(chunk)
